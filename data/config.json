@@ -1,0 +1,9 @@
+{
+  "smtpHost": "smtp.gmail.com",
+  "smtpPort": "465",
+  "smtpSecure": "ssl",
+  "smtpUser": "jaykee.aba-a@dict.gov.ph",
+  "smtpPass": "pepn pehh uhww xcom",
+  "fromName": "DICT Surigao del Sur Provincial Office",
+  "fromEmail": "surigaodelsur@dict.gov.ph"
+}

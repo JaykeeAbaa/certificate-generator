@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DICT E-Certificate Delivery System</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Style Sheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-container">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-logo">
+          <i data-lucide="shield-check" class="logo-icon"></i>
+        </div>
+        <div class="brand-text">
+          <h2>DICT</h2>
+          <p>E-Certificate Sender</p>
+        </div>
+      </div>
+      
+      <nav class="sidebar-nav">
+        <button class="nav-item active" data-step="1">
+          <i data-lucide="mail-search"></i>
+          <span>SMTP Setup</span>
+          <span class="status-indicator success-dot" id="smtp-status-dot"></span>
+        </button>
+        <button class="nav-item" data-step="2" id="nav-step-2">
+          <i data-lucide="file-up"></i>
+          <span>Upload Files</span>
+          <span class="badge" id="upload-badge">0 / 0</span>
+        </button>
+        <button class="nav-item" data-step="3" id="nav-step-3">
+          <i data-lucide="git-merge"></i>
+          <span>Match certificates</span>
+          <span class="badge warning" id="match-badge">0%</span>
+        </button>
+        <button class="nav-item" data-step="4" id="nav-step-4">
+          <i data-lucide="layout-template"></i>
+          <span>Design Email</span>
+        </button>
+        <button class="nav-item" data-step="5" id="nav-step-5">
+          <i data-lucide="send"></i>
+          <span>Send Campaign</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-profile">
+          <div class="profile-info">
+            <span class="profile-role">DICT Project Officer</span>
+            <span class="profile-status"><span class="pulse-icon"></span> Online</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      <header class="main-header">
+        <div class="header-title">
+          <h1 id="step-title">SMTP Configuration</h1>
+          <p id="step-subtitle">Configure your outgoing mail server credentials securely.</p>
+        </div>
+        <div class="header-actions">
+          <div class="system-time">
+            <i data-lucide="clock"></i>
+            <span id="current-time">00:00:00 AM</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="content-body">
+        
+        <!-- STEP 1: SMTP CONFIGURATION -->
+        <section class="step-panel active" id="panel-1">
+          <div class="grid-2-col">
+            <div class="card glass-card">
+              <div class="card-header">
+                <i data-lucide="server" class="card-icon cyan-icon"></i>
+                <h3>Mail Server Credentials</h3>
+              </div>
+              <form id="smtp-form" class="form-grid">
+                <div class="form-group col-span-2">
+                  <label for="smtpHost">SMTP Host Server</label>
+                  <input type="text" id="smtpHost" placeholder="e.g. mail.gov.ph or smtp.gmail.com" required>
+                </div>
+                <div class="form-group">
+                  <label for="smtpPort">Port Number</label>
+                  <input type="number" id="smtpPort" placeholder="e.g. 465, 587 or 25" required>
+                </div>
+                <div class="form-group">
+                  <label for="smtpSecure">Connection Security</label>
+                  <select id="smtpSecure">
+                    <option value="tls">STARTTLS (Port 587)</option>
+                    <option value="ssl">SSL/TLS (Port 465)</option>
+                    <option value="none">None / Unencrypted (Port 25/8025)</option>
+                  </select>
+                </div>
+                <div class="form-group col-span-2">
+                  <label for="smtpUser">Username / Account Email</label>
+                  <input type="email" id="smtpUser" placeholder="your_email@dict.gov.ph" required>
+                </div>
+                <div class="form-group col-span-2">
+                  <label for="smtpPass">Password / App Password</label>
+                  <div class="password-input-wrapper">
+                    <input type="password" id="smtpPass" placeholder="••••••••••••••••" required>
+                    <button type="button" id="toggle-password" class="password-toggle">
+                      <i data-lucide="eye"></i>
+                    </button>
+                  </div>
+                  <small class="form-help">For Gmail accounts, use a 16-character App Password, not your standard login password.</small>
+                </div>
+                <hr class="col-span-2 form-divider">
+                <div class="form-group">
+                  <label for="fromName">Sender Name</label>
+                  <input type="text" id="fromName" placeholder="e.g. DICT Caraga Team" required>
+                </div>
+                <div class="form-group">
+                  <label for="fromEmail">Sender Email Address</label>
+                  <input type="email" id="fromEmail" placeholder="e.g. training@dict.gov.ph" required>
+                </div>
+                <div class="form-actions col-span-2">
+                  <button type="button" class="btn btn-secondary" id="btn-test-smtp">
+                    <i data-lucide="activity"></i> Test Connection
+                  </button>
+                  <button type="submit" class="btn btn-primary" id="btn-save-smtp">
+                    <i data-lucide="save"></i> Save Configuration
+                  </button>
+                </div>
+              </form>
+            </div>
+            
+            <div class="card glass-card help-card">
+              <div class="card-header">
+                <i data-lucide="help-circle" class="card-icon yellow-icon"></i>
+                <h3>Server Setup Guidelines</h3>
+              </div>
+              <div class="help-content">
+                <h4>DICT / Government Relays</h4>
+                <p>If utilizing official <code>gov.ph</code> servers, ensure your network allows external connections to the specified host. Many government SMTP configurations bypass TLS internally on standard ports or enforce strict STARTTLS settings.</p>
+                
+                <h4>Gmail Settings</h4>
+                <ul>
+                  <li><strong>Host:</strong> <code>smtp.gmail.com</code></li>
+                  <li><strong>Port:</strong> <code>465</code> (SSL/TLS) or <code>587</code> (STARTTLS)</li>
+                  <li>Ensure <strong>2-Step Verification</strong> is enabled and generate an <strong>App Password</strong>.</li>
+                </ul>
+
+                <h4>Outlook / Office 365 Settings</h4>
+                <ul>
+                  <li><strong>Host:</strong> <code>smtp.office365.com</code></li>
+                  <li><strong>Port:</strong> <code>587</code> (STARTTLS)</li>
+                </ul>
+              </div>
+              <div class="connection-status-panel idle" id="connection-console">
+                <div class="status-header">
+                  <span class="status-title">SMTP Status: <strong>Disconnected</strong></span>
+                </div>
+                <pre class="console-output" id="connection-logs">Waiting for connection test...</pre>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- STEP 2: UPLOAD CSV & CERTIFICATES -->
+        <section class="step-panel" id="panel-2">
+          <div class="grid-2-col">
+
+            <!-- Attendance CSV Upload Card -->
+            <div class="card glass-card upload-card">
+              <div class="card-header">
+                <i data-lucide="file-spreadsheet" class="card-icon green-icon"></i>
+                <h3>1. Upload Attendance CSV <span class="badge">Required</span></h3>
+              </div>
+              <div class="drop-zone" id="csv-drop-zone">
+                <input type="file" id="csv-file-input" accept=".csv" class="file-input-hidden">
+                <i data-lucide="upload-cloud" class="drop-icon"></i>
+                <p class="drop-text">Drag and drop your <strong>Attendance CSV</strong> here or <span class="browse-link">browse</span></p>
+                <span class="file-limits">Must contain headers like: <code>fullname</code> and <code>email</code></span>
+              </div>
+              <div class="upload-file-details hidden" id="csv-details">
+                <div class="file-meta">
+                  <i data-lucide="file-text"></i>
+                  <div>
+                    <h4 id="csv-name">participants.csv</h4>
+                    <p id="csv-size">0 KB</p>
+                  </div>
+                </div>
+                <button type="button" class="btn btn-icon-only btn-danger" id="btn-remove-csv">
+                  <i data-lucide="trash-2"></i>
+                </button>
+              </div>
+              <div class="column-mapping-panel hidden" id="csv-mapping">
+                <h4>Column Header Mapping</h4>
+                <p class="subtext">Select matching columns from your CSV file headers.</p>
+                <div class="mapping-row">
+                  <label for="map-fullname"><i data-lucide="user" class="mini-icon"></i> Full Name:</label>
+                  <select id="map-fullname"></select>
+                </div>
+                <div class="mapping-row">
+                  <label for="map-email"><i data-lucide="mail" class="mini-icon"></i> Email Address:</label>
+                  <select id="map-email"></select>
+                </div>
+                <div class="mapping-row">
+                  <label for="map-cert"><i data-lucide="award" class="mini-icon"></i> Certificate Filename (Optional):</label>
+                  <select id="map-cert">
+                    <option value="">-- Match using Name instead --</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- Evaluation CSV Upload Card -->
+            <div class="card glass-card upload-card">
+              <div class="card-header">
+                <i data-lucide="clipboard-list" class="card-icon purple-icon"></i>
+                <h3>2. Upload Evaluation CSV <span class="badge badge-optional">Optional</span></h3>
+              </div>
+              <div class="drop-zone" id="eval-drop-zone">
+                <input type="file" id="eval-file-input" accept=".csv" class="file-input-hidden">
+                <i data-lucide="bar-chart-2" class="drop-icon"></i>
+                <p class="drop-text">Drag and drop your <strong>Evaluation / Survey CSV</strong> here or <span class="browse-link">browse</span></p>
+                <span class="file-limits">Survey results, ratings, and feedback responses</span>
+              </div>
+              <div class="upload-file-details hidden" id="eval-details">
+                <div class="file-meta">
+                  <i data-lucide="file-text"></i>
+                  <div>
+                    <h4 id="eval-name">evaluation.csv</h4>
+                    <p id="eval-size">0 KB</p>
+                  </div>
+                </div>
+                <button type="button" class="btn btn-icon-only btn-danger" id="btn-remove-eval">
+                  <i data-lucide="trash-2"></i>
+                </button>
+              </div>
+              <div class="help-box info-box" id="eval-hint">
+                <i data-lucide="info"></i>
+                <p>Upload your post-training evaluation form results. The system will auto-detect rating columns and generate insights.</p>
+              </div>
+              <div class="eval-column-summary hidden" id="eval-column-summary">
+                <p class="subtext eval-col-label">Detected Columns:</p>
+                <div id="eval-detected-cols" class="eval-col-chips"></div>
+              </div>
+            </div>
+
+            <!-- Certificate Folder Upload Card -->
+            <div class="card glass-card upload-card">
+              <div class="card-header">
+                <i data-lucide="folder-open" class="card-icon cyan-icon"></i>
+                <h3>3. Upload Certificate Folder</h3>
+              </div>
+              <div class="drop-zone" id="folder-drop-zone">
+                <input type="file" id="folder-file-input" webkitdirectory directory multiple class="file-input-hidden">
+                <i data-lucide="folder-heart" class="drop-icon"></i>
+                <p class="drop-text">Drag and drop your <strong>Certificates folder</strong> here or <span class="browse-link">browse</span></p>
+                <span class="file-limits">We will match certificates directly to participant names</span>
+              </div>
+              <div class="upload-file-details hidden" id="folder-details">
+                <div class="file-meta">
+                  <i data-lucide="folder"></i>
+                  <div>
+                    <h4 id="folder-name">certificates_folder</h4>
+                    <p id="folder-count">0 PDFs uploaded</p>
+                  </div>
+                </div>
+                <button type="button" class="btn btn-icon-only btn-danger" id="btn-remove-folder">
+                  <i data-lucide="trash-2"></i>
+                </button>
+              </div>
+              <div class="help-box info-box">
+                <i data-lucide="info"></i>
+                <p>Certificate PDFs are matched to participants and uploaded individually during email dispatch.</p>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- CSV Preview Table -->
+          <div class="card glass-card margin-top-20 hidden" id="preview-recipients-card">
+            <div class="card-header flex-between">
+              <h3>Parsed CSV Rows (First 5 Rows Preview)</h3>
+              <span class="badge" id="total-parsed-badge">0 Rows Found</span>
+            </div>
+            <div class="table-container">
+              <table class="data-table" id="parsed-csv-table">
+                <thead><tr id="parsed-csv-headers"></tr></thead>
+                <tbody id="parsed-csv-rows"></tbody>
+              </table>
+            </div>
+            <div class="step-navigation-actions margin-top-20 flex-right">
+              <button type="button" class="btn btn-primary" id="btn-to-step3">
+                Proceed to Certificate Matching <i data-lucide="arrow-right"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- ============================================================
+               ANALYTICS DASHBOARD
+               ============================================================ -->
+          <div class="card glass-card margin-top-20 hidden" id="analytics-dashboard">
+            <div class="card-header flex-between">
+              <div style="display:flex;align-items:center;gap:10px;">
+                <i data-lucide="bar-chart-3" class="card-icon" style="color:var(--accent-blue);width:20px;height:20px;"></i>
+                <div>
+                  <h3 style="margin:0;">Data Analytics &amp; Insights</h3>
+                  <p class="subtext" style="margin:0;" id="analytics-subtitle">Powered by uploaded CSV data</p>
+                </div>
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-export-analytics">
+                <i data-lucide="download"></i> Export Report
+              </button>
+            </div>
+
+            <!-- Analytics Tabs -->
+            <div class="analytics-tabs">
+              <button class="analytics-tab active" data-tab="overview"><i data-lucide="layout-dashboard"></i> Overview</button>
+              <button class="analytics-tab" data-tab="demographics"><i data-lucide="users"></i> Demographics</button>
+              <button class="analytics-tab" data-tab="datatable"><i data-lucide="table-2"></i> Data Table</button>
+              <button class="analytics-tab hidden" data-tab="evaluation" id="eval-tab-btn"><i data-lucide="star"></i> Evaluation Insights</button>
+            </div>
+
+            <!-- TAB: Overview -->
+            <div class="analytics-panel active" id="tab-overview">
+              <div class="stat-cards-row" id="stat-cards-row"></div>
+              <div id="completeness-bars"></div>
+            </div>
+
+            <!-- TAB: Demographics -->
+            <div class="analytics-panel" id="tab-demographics">
+              <div class="demographics-grid" id="demographics-grid">
+                <div class="analytics-empty"><i data-lucide="pie-chart"></i><p>Upload an attendance CSV to see demographics.</p></div>
+              </div>
+            </div>
+
+            <!-- TAB: Data Table -->
+            <div class="analytics-panel" id="tab-datatable">
+              <div class="datatable-toolbar">
+                <div class="datatable-search-wrap">
+                  <i data-lucide="search"></i>
+                  <input type="text" id="analytics-search" placeholder="Search all columns…">
+                </div>
+                <div style="display:flex;gap:8px;flex-shrink:0;">
+                  <button type="button" class="btn btn-secondary btn-sm" id="dup-filter-btn">
+                    <i data-lucide="alert-triangle"></i> Show Duplicates Only
+                  </button>
+                  <button type="button" class="btn btn-secondary btn-sm" id="btn-export-csv">
+                    <i data-lucide="download"></i> Export CSV
+                  </button>
+                </div>
+              </div>
+              <div class="table-container analytics-table-wrap">
+                <table class="data-table" id="analytics-full-table">
+                  <thead><tr id="analytics-table-head"></tr></thead>
+                  <tbody id="analytics-table-body"></tbody>
+                </table>
+              </div>
+              <div class="datatable-pagination" id="datatable-pagination"></div>
+            </div>
+
+            <!-- TAB: Evaluation Insights -->
+            <div class="analytics-panel" id="tab-evaluation">
+              <div id="eval-insights-content">
+                <div class="analytics-empty"><i data-lucide="clipboard-list"></i><p>Upload an evaluation CSV to see insights.</p></div>
+              </div>
+            </div>
+
+          </div>
+          <!-- END ANALYTICS DASHBOARD -->
+
+        </section>
+
+        <!-- STEP 3: MATCHING AND VERIFICATION -->
+
+        <!-- STEP 3: MATCHING AND VERIFICATION -->
+        <section class="step-panel" id="panel-3">
+          <div class="card glass-card">
+            <div class="card-header flex-between">
+              <div class="flex-align-center">
+                <i data-lucide="git-merge" class="card-icon purple-icon"></i>
+                <div>
+                  <h3>Certificate File Mapping</h3>
+                  <p class="subtext">Verify how certificates have been matched to each recipient. Fix mismatches manually if needed.</p>
+                </div>
+              </div>
+              <div class="matching-stats">
+                <span class="stat-pill success"><span class="badge success" id="stat-matched-count">0</span> Matched</span>
+                <span class="stat-pill danger"><span class="badge danger" id="stat-unmatched-count">0</span> Unmatched</span>
+                <button type="button" class="btn btn-sm btn-secondary" id="btn-rematch"><i data-lucide="refresh-cw"></i> Auto Match Again</button>
+              </div>
+            </div>
+            
+            <div class="table-container max-height-400">
+              <table class="data-table" id="matching-table">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Participant Name</th>
+                    <th>Email Address</th>
+                    <th>Matched File</th>
+                    <th>Match Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="matching-table-body">
+                  <tr>
+                    <td colspan="6" class="text-center text-muted">Please upload CSV and Certificates folder in Step 2 first.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="step-navigation-actions margin-top-20 flex-between">
+              <button type="button" class="btn btn-secondary btn-prev" data-target="2">
+                <i data-lucide="arrow-left"></i> Back to Uploads
+              </button>
+              <button type="button" class="btn btn-primary" id="btn-to-step4">
+                Proceed to Email Design <i data-lucide="arrow-right"></i>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- STEP 4: EMAIL TEMPLATE BUILDER -->
+        <section class="step-panel" id="panel-4">
+          <div class="grid-email-builder">
+            
+            <!-- Email Editor Form -->
+            <div class="card glass-card">
+              <div class="card-header flex-between">
+                <div class="flex-align-center">
+                  <i data-lucide="layout-template" class="card-icon blue-icon"></i>
+                  <h3>Campaign Email Designer</h3>
+                </div>
+              </div>
+
+              <!-- Shared Global Inputs -->
+              <div class="form-grid margin-bottom-20">
+                <div class="form-group col-span-2">
+                  <label for="training-name">Training Program Title (Global Tag: <code>{{training_name}}</code>)</label>
+                  <input type="text" id="training-name" placeholder="e.g. Basic Computer and Internet Literacy Training" value="DICT Technical Skill Training">
+                </div>
+
+                <div class="form-group col-span-2">
+                  <label for="email-subject">Email Subject Line</label>
+                  <input type="text" id="email-subject" placeholder="e.g. E-Certificate for {{fullname}} - {{training_name}}" required>
+                </div>
+              </div>
+
+              <!-- Design Mode Tab Selector -->
+              <div class="designer-mode-selector">
+                <button type="button" class="mode-tab active" data-mode="standard">
+                  <i data-lucide="file-text"></i> Standard Form
+                </button>
+                <button type="button" class="mode-tab" data-mode="templates">
+                  <i data-lucide="layout"></i> Templates
+                </button>
+                <button type="button" class="mode-tab" data-mode="html">
+                  <i data-lucide="code-2"></i> Raw HTML Code
+                </button>
+              </div>
+
+              <div class="designer-workspaces">
+                
+                <!-- WORKSPACE 1: STANDARD DESIGNER FORM -->
+                <div class="designer-workspace active" id="workspace-standard">
+                  <div class="form-grid">
+
+                    <!-- Single Unified Body Editor -->
+                    <div class="form-group col-span-2">
+                      <label>Email Body</label>
+                      <div class="rich-toolbar" data-editor="std-body-rich">
+                        <!-- Text Formatting -->
+                        <button type="button" class="tool-btn" data-command="bold" title="Bold"><i data-lucide="bold"></i></button>
+                        <button type="button" class="tool-btn" data-command="italic" title="Italic"><i data-lucide="italic"></i></button>
+                        <button type="button" class="tool-btn" data-command="underline" title="Underline"><i data-lucide="underline"></i></button>
+                        <span class="tool-separator"></span>
+                        <!-- Alignment -->
+                        <button type="button" class="tool-btn" data-command="justifyLeft" title="Align Left"><i data-lucide="align-left"></i></button>
+                        <button type="button" class="tool-btn" data-command="justifyCenter" title="Center"><i data-lucide="align-center"></i></button>
+                        <button type="button" class="tool-btn" data-command="justifyRight" title="Align Right"><i data-lucide="align-right"></i></button>
+                        <span class="tool-separator"></span>
+                        <!-- Font Family -->
+                        <select class="tool-select" id="std-font-family" title="Font Family">
+                          <option value="'Segoe UI', sans-serif">Segoe UI</option>
+                          <option value="Arial, sans-serif">Arial</option>
+                          <option value="'Times New Roman', serif">Times New Roman</option>
+                          <option value="'Courier New', monospace">Courier New</option>
+                          <option value="Georgia, serif">Georgia</option>
+                          <option value="Verdana, sans-serif">Verdana</option>
+                          <option value="Tahoma, sans-serif">Tahoma</option>
+                        </select>
+                        <!-- Font Size -->
+                        <select class="tool-select tool-select-sm" id="std-font-size" title="Font Size">
+                          <option value="2">Small</option>
+                          <option value="3" selected>Normal</option>
+                          <option value="4">Large</option>
+                          <option value="5">Larger</option>
+                          <option value="6">Huge</option>
+                        </select>
+                        <!-- Text Color -->
+                        <label class="tool-color-label" title="Text Color">
+                          <i data-lucide="baseline"></i>
+                          <input type="color" id="std-text-color" value="#333333" class="tool-color-input">
+                        </label>
+                        <span class="tool-separator"></span>
+                        <!-- Insert CTA Button -->
+                        <button type="button" class="tool-btn tool-insert-btn-trigger" id="btn-insert-cta" title="Insert Button">
+                          <i data-lucide="square-arrow-out-up-right"></i>
+                          <span>Button</span>
+                        </button>
+                      </div>
+
+                      <!-- Insert Button Popover -->
+                      <div class="insert-btn-popover hidden" id="insert-btn-popover">
+                        <div class="ibp-header">
+                          <span><i data-lucide="mouse-pointer-click"></i> Insert CTA Button</span>
+                          <button type="button" class="ibp-close" id="ibp-close"><i data-lucide="x"></i></button>
+                        </div>
+                        <div class="ibp-body">
+                          <div class="ibp-field">
+                            <label>Button Label</label>
+                            <input type="text" id="ibp-label" placeholder="e.g. Access Webinar Materials" />
+                          </div>
+                          <div class="ibp-field">
+                            <label>Link URL</label>
+                            <input type="url" id="ibp-url" placeholder="https://example.com/webinar" />
+                          </div>
+                          <div class="ibp-row">
+                            <div class="ibp-field ibp-field-half">
+                              <label>Button Color</label>
+                              <div class="ibp-color-row">
+                                <span class="ibp-color-swatch active" data-color="#0056b3" style="background:#0056b3;" title="DICT Blue"></span>
+                                <span class="ibp-color-swatch" data-color="#198754" style="background:#198754;" title="Green"></span>
+                                <span class="ibp-color-swatch" data-color="#dc3545" style="background:#dc3545;" title="Red"></span>
+                                <span class="ibp-color-swatch" data-color="#6f42c1" style="background:#6f42c1;" title="Purple"></span>
+                                <span class="ibp-color-swatch" data-color="#fd7e14" style="background:#fd7e14;" title="Orange"></span>
+                                <input type="color" id="ibp-custom-color" value="#0056b3" class="ibp-custom-color" title="Custom color">
+                              </div>
+                            </div>
+                            <div class="ibp-field ibp-field-half">
+                              <label>Alignment</label>
+                              <div class="ibp-align-row">
+                                <button type="button" class="ibp-align-btn active" data-align="left" title="Left"><i data-lucide="align-left"></i></button>
+                                <button type="button" class="ibp-align-btn" data-align="center" title="Center"><i data-lucide="align-center"></i></button>
+                                <button type="button" class="ibp-align-btn" data-align="right" title="Right"><i data-lucide="align-right"></i></button>
+                              </div>
+                            </div>
+                          </div>
+                          <button type="button" class="btn btn-primary ibp-insert-btn" id="ibp-insert">
+                            <i data-lucide="plus"></i> Insert Button
+                          </button>
+                        </div>
+                      </div>
+
+                      <div class="rich-editor rich-editor-tall" id="std-body-rich" contenteditable="true" placeholder="Write your email body here. Use the toolbar above to format text and insert field placeholders from your CSV..."></div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- WORKSPACE 2: TEMPLATE SELECTOR GRID -->
+                <div class="designer-workspace" id="workspace-templates">
+                  <p class="workspace-hint">Click a template below to select it as the design base. This will load the layout instantly into the preview canvas.</p>
+                  <div class="template-selection-grid">
+                    <div class="tmpl-card active" data-template-id="dict-blue">
+                      <div class="tmpl-card-icon blue"><i data-lucide="award"></i></div>
+                      <div class="tmpl-card-info">
+                        <h4>DICT Official Blue</h4>
+                        <p>Branded header, medal badge, professional signature layout.</p>
+                      </div>
+                      <button type="button" class="btn btn-sm btn-secondary btn-apply-tmpl">Apply</button>
+                    </div>
+                    <div class="tmpl-card" data-template-id="modern-minimalist">
+                      <div class="tmpl-card-icon charcoal"><i data-lucide="minimize-2"></i></div>
+                      <div class="tmpl-card-info">
+                        <h4>Modern Minimalist</h4>
+                        <p>Clean borders, generous whitespace, modern layout.</p>
+                      </div>
+                      <button type="button" class="btn btn-sm btn-secondary btn-apply-tmpl">Apply</button>
+                    </div>
+                    <div class="tmpl-card" data-template-id="classic-congrats">
+                      <div class="tmpl-card-icon gold"><i data-lucide="star"></i></div>
+                      <div class="tmpl-card-info">
+                        <h4>Classic Congratulatory</h4>
+                        <p>Elegant serif typography, gold accents, formal tone.</p>
+                      </div>
+                      <button type="button" class="btn btn-sm btn-secondary btn-apply-tmpl">Apply</button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- WORKSPACE 4: RAW HTML CODE EDITOR -->
+                <div class="designer-workspace" id="workspace-html">
+                  <div class="form-grid">
+                    <div class="form-group col-span-2">
+                      <div class="flex-between">
+                        <label>Placeholders (Click to insert at cursor position)</label>
+                        <span class="tip-text">Double-brace syntax used.</span>
+                      </div>
+                      <div class="tags-container" id="placeholder-tags">
+                        <!-- Loaded dynamically -->
+                      </div>
+                    </div>
+
+                    <div class="form-group col-span-2">
+                      <label for="email-body">Email HTML Content (Supports rich styling and inline CSS)</label>
+                      <textarea id="email-body" rows="16" placeholder="Enter HTML/CSS here..." required></textarea>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+
+              <div class="form-actions col-span-2 flex-between margin-top-20">
+                <button type="button" class="btn btn-secondary" id="btn-save-template">
+                  <i data-lucide="save"></i> Save Template Copy
+                </button>
+                <button type="button" class="btn btn-accent" id="btn-reset-template">
+                  <i data-lucide="rotate-ccw"></i> Reset Template
+                </button>
+              </div>
+            </div>
+
+            <!-- Email Live Preview -->
+            <div class="card glass-card flex-column">
+              <div class="card-header flex-between">
+                <div class="flex-align-center">
+                  <i data-lucide="eye" class="card-icon green-icon"></i>
+                  <h3>Live Premium Preview</h3>
+                </div>
+                <div class="preview-recipient-select">
+                  <label for="preview-recipient-index"><i data-lucide="users"></i> Recipient:</label>
+                  <select id="preview-recipient-index">
+                    <!-- Recipient items dynamic -->
+                  </select>
+                </div>
+              </div>
+
+              <!-- Premium Preview Canvas -->
+              <div class="preview-canvas">
+                <div class="preview-header-bar">
+                  <div class="preview-dot red-d"></div>
+                  <div class="preview-dot yellow-d"></div>
+                  <div class="preview-dot green-d"></div>
+                  <span class="preview-window-title">Email Client Simulator</span>
+                </div>
+                <div class="preview-envelope">
+                  <div class="envelope-row">
+                    <span class="env-label">From:</span>
+                    <span class="env-value" id="preview-from">DICT Office &lt;training@dict.gov.ph&gt;</span>
+                  </div>
+                  <div class="envelope-row">
+                    <span class="env-label">To:</span>
+                    <span class="env-value" id="preview-to">recipient_email@domain.com</span>
+                  </div>
+                  <div class="envelope-row">
+                    <span class="env-label">Subject:</span>
+                    <span class="env-value env-subject" id="preview-subject">Certificate for Training</span>
+                  </div>
+                  <div class="envelope-row attachment-row">
+                    <span class="env-label">Attachment:</span>
+                    <span class="env-value attachment-badge">
+                      <i data-lucide="file-text"></i>
+                      <span id="preview-attachment-name">certificate.pdf</span>
+                    </span>
+                  </div>
+                </div>
+                <div class="preview-iframe-wrapper">
+                  <iframe id="preview-iframe" title="Email preview body"></iframe>
+                </div>
+              </div>
+
+              <div class="step-navigation-actions margin-top-20 flex-between">
+                <button type="button" class="btn btn-secondary btn-prev" data-target="3">
+                  <i data-lucide="arrow-left"></i> Back to Matching
+                </button>
+                <button type="button" class="btn btn-primary" id="btn-to-step5">
+                  Proceed to Sending Console <i data-lucide="arrow-right"></i>
+                </button>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- STEP 5: SENDING PROGRESS CONSOLE -->
+        <section class="step-panel" id="panel-5">
+          <div class="grid-2-col">
+            
+            <!-- Statistics Card -->
+            <div class="card glass-card">
+              <div class="card-header">
+                <i data-lucide="activity" class="card-icon cyan-icon"></i>
+                <h3>Campaign Dispatch Center</h3>
+              </div>
+              
+              <div class="sending-dashboard">
+                <div class="progress-container">
+                  <div class="progress-ring-wrapper">
+                    <svg class="progress-ring" width="160" height="160">
+                      <circle class="progress-ring__circle-bg" stroke="#1e293b" stroke-width="8" fill="transparent" r="70" cx="80" cy="80"/>
+                      <circle class="progress-ring__circle" id="progress-circle" stroke="#00f0ff" stroke-width="8" fill="transparent" r="70" cx="80" cy="80"/>
+                    </svg>
+                    <div class="progress-percent" id="progress-percentage-label">0%</div>
+                  </div>
+                  <div class="progress-text-summary">
+                    <h4 id="dispatch-title">Ready to Send</h4>
+                    <p id="dispatch-subtitle">Configure delay parameters and fire.</p>
+                  </div>
+                </div>
+
+                <div class="stats-counters-grid">
+                  <div class="counter-card total">
+                    <span class="counter-label">Recipients</span>
+                    <span class="counter-val" id="counter-total">0</span>
+                  </div>
+                  <div class="counter-card pending">
+                    <span class="counter-label">Pending</span>
+                    <span class="counter-val" id="counter-pending">0</span>
+                  </div>
+                  <div class="counter-card success">
+                    <span class="counter-label">Delivered</span>
+                    <span class="counter-val" id="counter-success">0</span>
+                  </div>
+                  <div class="counter-card failed">
+                    <span class="counter-label">Failed</span>
+                    <span class="counter-val" id="counter-failed">0</span>
+                  </div>
+                </div>
+
+                <div class="campaign-parameters">
+                  <div class="parameter-row">
+                    <label for="throttle-delay"><i data-lucide="timer"></i> Send Interval Delay (Seconds):</label>
+                    <input type="number" id="throttle-delay" value="1" min="0" max="3">
+                  </div>
+                  <small class="help-text">0 = no delay (fastest). Max 3 seconds. Increase only if your SMTP provider rate-limits you.</small>
+                </div>
+
+                <div class="control-actions">
+                  <button type="button" class="btn btn-lg btn-success" id="btn-start-sending">
+                    <i data-lucide="play-circle"></i> Start Sending Process
+                  </button>
+                  <button type="button" class="btn btn-lg btn-warning hidden" id="btn-pause-sending">
+                    <i data-lucide="pause-circle"></i> Pause Dispatch
+                  </button>
+                  <button type="button" class="btn btn-lg btn-danger hidden" id="btn-stop-sending">
+                    <i data-lucide="stop-circle"></i> Abort Campaign
+                  </button>
+                  <button type="button" class="btn btn-lg btn-secondary hidden" id="btn-retry-failures">
+                    <i data-lucide="refresh-ccw"></i> Retry Failed Emails
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Terminal Logging -->
+            <div class="card glass-card console-card flex-column">
+              <div class="card-header flex-between">
+                <div class="flex-align-center">
+                  <i data-lucide="terminal" class="card-icon green-icon"></i>
+                  <h3>Live Real-Time Logs</h3>
+                </div>
+                <button type="button" class="btn btn-sm btn-secondary" id="btn-clear-console"><i data-lucide="trash-2"></i> Clear</button>
+              </div>
+              <div class="terminal-logs-window" id="terminal-logs">
+                <div class="log-line system-line">[SYSTEM INFO] Certificate sending dashboard loaded. Ready for config.</div>
+              </div>
+            </div>
+
+          </div>
+
+          <div class="card glass-card margin-top-20">
+            <div class="card-header">
+              <h3>Consolidated Transmission Log</h3>
+            </div>
+            <div class="table-container max-height-300">
+              <table class="data-table" id="sending-table">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Name</th>
+                    <th>Email Address</th>
+                    <th>Certificate File</th>
+                    <th>Status</th>
+                    <th>Message Reference / Error Details</th>
+                  </tr>
+                </thead>
+                <tbody id="sending-table-body">
+                  <tr>
+                    <td colspan="6" class="text-center text-muted">No transmission logs available. Start sending to log status.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
